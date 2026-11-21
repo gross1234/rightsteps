@@ -575,7 +575,9 @@ async function settings(){
       </div>
       <button class="btn sm" id="soSave" style="margin-top:10px">Save</button>
       <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-      ${ig.connected ? `<p class="ok small">Instagram connected: @${esc(ig.username || '')} · token renews automatically (now valid to ${esc((ig.expires_at || '').slice(0, 10))})</p>` : `
+      ${ig.connected ? `<p class="ok small">Instagram connected: @${esc(ig.username || '')} · token renews automatically (now valid to ${esc((ig.expires_at || '').slice(0, 10))})</p>
+      <p class="small dim">Reconnect to grant permissions added since you first connected (stats need <b>insights</b>). Log in as <b>@rightsteps_mobileapp</b> and allow everything.</p>
+      <button class="btn sm" id="igConnect">Reconnect Instagram</button>` : `
       <p class="small"><b>Connect Instagram</b> (one time)</p>
       <ol class="small dim">
         <li>Open your app at <a target="_blank" rel="noopener" href="https://developers.facebook.com/apps/">developers.facebook.com/apps</a> → <b>RightSteps Poster</b> → <b>Instagram</b> → <b>API setup with Instagram login</b>.</li>
