@@ -318,9 +318,15 @@ function redeem() {
     } catch (e) { fail($('redeemErr'), e); $('redeemGo').disabled = false; }
   };
 }
-document.querySelectorAll('[data-code]').forEach((b) => b.onclick = redeem);
+// No promo codes on iPhone/iPad: App Review (Guideline 3.1.1, 2026-11-18) rejects
+// unlocking RightSteps on iOS with anything but a purchase. The iOS app ignores them too.
+const iosDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+document.querySelectorAll('[data-code]').forEach((b) => {
+  if (iosDevice) b.style.display = 'none'; else b.onclick = redeem;
+});
 
-if (q.get('code')) redeem();
+if (q.get('code') && !iosDevice) redeem();
 else if (q.get('done')) done();
 else if (q.get('restore')) restore();
 else if (q.get('back')) { $('openTitle').textContent = 'All done'; $('openSub').textContent = 'Changes are saved. Head back to the game.'; show('open'); }
