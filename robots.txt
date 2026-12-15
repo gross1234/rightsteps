@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /booth/
+Disallow: /pay/
+
+Sitemap: https://gross1234.github.io/rightsteps/sitemap.xml
