@@ -30,6 +30,10 @@
 var OVERRIDE = "";
 var APP_STORE_ID = "6819920939";
 var TESTFLIGHT = "https://testflight.apple.com/join/nu6vr3uT";
+// ANDROID_LIVE: flip to true the day the app is public on Google Play. Android visitors
+// then go straight to the Play Store listing instead of the beta sign-up.
+var ANDROID_LIVE = false;
+var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.gabeross.rightsteps";
 // ─────────────────────────────────────────────────────────────────────────
 // Automatic mode: if the app is live on the App Store, go there; otherwise TestFlight.
 var APP_STORE = "https://apps.apple.com/app/id" + APP_STORE_ID;
@@ -74,6 +78,14 @@ function go(url) {
   if (done) return; done = true;
   document.getElementById("go").href = url;
   var dest = url === OVERRIDE ? "override" : url === APP_STORE ? "app_store" : "testflight";
+  if (platform === "android" && ANDROID_LIVE) {
+    document.getElementById("go").href = PLAY_STORE;
+    document.getElementById("go").textContent = "Get it on Google Play";
+    var ta = track("play_store"), gone = false;
+    function leaveA() { if (!gone) { gone = true; location.replace(PLAY_STORE); } }
+    Promise.resolve(ta).then(leaveA); setTimeout(leaveA, 400);
+    return;
+  }
   if (platform === "android") {
     // Android is a closed beta on Google Play: only Gmail addresses on the tester list can join.
     track("android_beta");
