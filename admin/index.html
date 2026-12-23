@@ -241,19 +241,21 @@ async function overview(){
       ${kpi('Revenue', money(revTotal), 'App Store + ads')}
       ${kpi('Ad revenue', money(t.admob ?? t.ad_rev_est), t.admob != null ? 'AdMob reported' : 'in-app estimate')}
       ${kpi('App Store', money(t.app_store), 'proceeds after Apple')}
-      ${kpi('Active players', num(t.users), days + '-day unique')}
+      ${kpi('Active players', num(t.users), 'played a round, ' + days + ' days')}
+      ${kpi('Opened the app', num(t.opens), 'includes people who never played')}
       ${kpi('New installs', num(t.installs), 'first opens')}
       ${kpi('Sessions', num(t.sessions), t.avg_session_min != null ? t.avg_session_min + ' min avg' : '')}
-      ${kpi('D1 retention', pct(t.d1_retention), 'came back next day')}
-      ${kpi('D7 retention', pct(t.d7_retention), 'came back on day 7')}
+      ${kpi('D1 retention', pct(t.d1_retention), 'players back next day')}
+      ${kpi('D7 retention', pct(t.d7_retention), 'players back on day 7')}
       ${kpi('Levels won', num(t.levels), '')}
       ${kpi('Daily puzzles', num(t.daily_plays), '')}
       ${kpi('Trials · buys', num(t.trials) + ' · ' + num(t.purchases), num(t.paywall_views) + ' paywall views')}
       ${kpi('Ad impressions', num(t.ad_impressions), '')}
     </div>
+    <p class="small mute">In-app numbers leave out your own phones and known test devices (${num(t.excluded)} in this period).</p>
     <div class="two" style="margin-top:12px">
       <div class="card"><h3>Revenue per day</h3>${barChart(s.map(x => ({...x, ads: x.admob ?? x.ad_rev_est})), ['app_store','ads'], ['#FFC65C','#FF4FD8'], v => money(v))}${legend(['App Store','Ads'],['#FFC65C','#FF4FD8'])}</div>
-      <div class="card"><h3>Players per day</h3>${lineChart(s, ['dau','installs'], ['#4FD8FF','#4FFFA1'])}${legend(['Active','New'],['#4FD8FF','#4FFFA1'])}</div>
+      <div class="card"><h3>Players per day</h3>${lineChart(s, ['dau','opens','installs'], ['#4FD8FF','#FFC65C','#4FFFA1'])}${legend(['Played','Opened','New installs'],['#4FD8FF','#FFC65C','#4FFFA1'])}</div>
     </div>
     <div class="two" style="margin-top:12px">
       <div class="card"><h3>Furthest level reached</h3>${d.level_reach.length ? barChart(d.level_reach.map(x => ({day: 'Lv ' + x.level, players: x.players})), ['players'], ['#4FD8FF'], num) : '<p class="small mute">No level data yet.</p>'}<p class="small mute">Where players stop climbing. A cliff = a level to rebalance.</p></div>
